@@ -177,18 +177,20 @@ def plot_frequency_loss(report: dict, out_dir: Path) -> None:
 
 def plot_norms(report: dict, out_dir: Path) -> None:
     labels = report["bucket_labels"]
-    mats = report["matrices"]
-    if len(mats) > len(SERIES):
-        mats = dict(list(mats.items())[: len(SERIES)])
-    fig, ax = plt.subplots(figsize=(6.5, 3.6))
-    for color, (key, m) in zip(SERIES, mats.items()):
-        keep = [i for i, v in enumerate(m["mean_norm_by_bucket"]) if v is not None]
-        ax.plot(range(len(keep)), [m["mean_norm_by_bucket"][i] for i in keep], color=color, linewidth=1.6,
-                marker="o", markersize=6, label=key)
-        ax.set_xticks(range(len(keep)), [labels[i] for i in keep])
-    style(ax, "Training-set frequency of token", "Mean embedding row norm")
-    legend(ax, len(mats))
-    save(fig, out_dir / "embedding_norms.png")
+    items = list(report["matrices"].items())
+    # At most one categorical slot per matrix; further matrices go into their own figure.
+    for page in range(0, len(items), len(SERIES)):
+        chunk = items[page : page + len(SERIES)]
+        fig, ax = plt.subplots(figsize=(6.5, 3.6))
+        for color, (key, m) in zip(SERIES, chunk):
+            keep = [i for i, v in enumerate(m["mean_norm_by_bucket"]) if v is not None]
+            ax.plot(range(len(keep)), [m["mean_norm_by_bucket"][i] for i in keep], color=color, linewidth=1.6,
+                    marker="o", markersize=6, label=key)
+            ax.set_xticks(range(len(keep)), [labels[i] for i in keep])
+        style(ax, "Training-set frequency of token", "Mean embedding row norm")
+        legend(ax, len(chunk))
+        suffix = "" if page == 0 else f"_{page // len(SERIES) + 1}"
+        save(fig, out_dir / f"embedding_norms{suffix}.png")
 
 
 def parse_models(items: list[str], device) -> dict:
