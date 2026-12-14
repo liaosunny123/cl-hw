@@ -1,0 +1,16 @@
+[project]
+name = "cl-hw"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.5",  # enable_gqa in F.scaled_dot_product_attention; RTX 5090 needs >=2.7 + CUDA 12.8
+    "numpy",
+    "sentencepiece",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
