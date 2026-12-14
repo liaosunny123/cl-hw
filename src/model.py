@@ -74,14 +74,17 @@ class Attention(nn.Module):
         self.q_norm = RMSNorm(cfg.head_dim, cfg.norm_eps)
         self.k_norm = RMSNorm(cfg.head_dim, cfg.norm_eps)
 
-    def forward(self, x: torch.Tensor, cos: torch.Tensor, sin: torch.Tensor) -> torch.Tensor:
+    def forward(self, x, cos, sin, past=None, mask=None):
         B, T, _ = x.shape
         q = self.q_norm(self.q_proj(x).view(B, T, self.n_head, self.head_dim)).transpose(1, 2)
         k = self.k_norm(self.k_proj(x).view(B, T, self.n_head, self.head_dim)).transpose(1, 2)
         v = self.v_proj(x).view(B, T, self.n_head, self.head_dim).transpose(1, 2)
         q, k = apply_rope(q, cos, sin), apply_rope(k, cos, sin)
-        y = F.scaled_dot_product_attention(q, k, v, is_causal=True)
-        return self.o_proj(y.transpose(1, 2).reshape(B, T, -1))
+        if past is not None:
+            k, v = torch.cat((past[0], k), dim=2), torch.cat((past[1], v), dim=2)
+        # Without an explicit mask: plain causal attention, or a single new token attending to the whole cache.
+        y = F.scaled_dot_product_attention(q, k, v, attn_mask=mask, is_causal=mask is None and past is None)
+        return self.o_proj(y.transpose(1, 2).reshape(B, T, -1)), (k, v)
 
 
 class MLP(nn.Module):
@@ -102,9 +105,10 @@ class Block(nn.Module):
         self.mlp_norm = RMSNorm(cfg.d_model, cfg.norm_eps)
         self.mlp = MLP(cfg)
 
-    def forward(self, x: torch.Tensor, cos: torch.Tensor, sin: torch.Tensor) -> torch.Tensor:
-        x = x + self.attn(self.attn_norm(x), cos, sin)
-        return x + self.mlp(self.mlp_norm(x))
+    def forward(self, x, cos, sin, past=None, mask=None):
+        h, kv = self.attn(self.attn_norm(x), cos, sin, past, mask)
+        x = x + h
+        return x + self.mlp(self.mlp_norm(x)), kv
 
 
 class Transformer(nn.Module):
@@ -159,7 +163,7 @@ class Transformer(nn.Module):
         cos, sin = self.rope_cos[:T], self.rope_sin[:T]
         x = self.embed(idx)
         for block in self.blocks:
-            x = block(x, cos, sin)
+            x, _ = block(x, cos, sin)
         logits = self.lm_head(self.final_norm(x))
         if targets is None:
             return logits, None
@@ -172,3 +176,15 @@ class Transformer(nn.Module):
         if reduction == "none":
             loss = loss.view_as(targets)
         return logits, loss
+
+    @torch.no_grad()
+    def forward_cached(self, idx, positions, mask=None, past=None):
+        # idx/positions: (B, T); mask: bool (B or 1, 1, T, T_past + T), True = may attend; past: per-layer (k, v).
+        cos = self.rope_cos[positions].unsqueeze(1)
+        sin = self.rope_sin[positions].unsqueeze(1)
+        x = self.embed(idx)
+        present = []
+        for i, block in enumerate(self.blocks):
+            x, kv = block(x, cos, sin, None if past is None else past[i], mask)
+            present.append(kv)
+        return self.lm_head(self.final_norm(x)), present

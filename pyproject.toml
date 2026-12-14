@@ -3,9 +3,10 @@ name = "cl-hw"
 version = "0.1.0"
 requires-python = ">=3.10"
 dependencies = [
-    "torch>=2.5",  # enable_gqa in F.scaled_dot_product_attention; RTX 5090 needs >=2.7 + CUDA 12.8
+    "torch>=2.5",  # RTX 5090 needs >=2.7 built with CUDA >=12.8
     "numpy",
     "sentencepiece",
+    "scipy",  # linear_sum_assignment for CLUE ChID
 ]
 
 [dependency-groups]
