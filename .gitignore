@@ -1,5 +1,5 @@
 # 数据集（约 10 GB，从清华云盘获取，不入库）
-datasets/
+datasets
 
 # 模型 checkpoint / 权重
 checkpoints/
