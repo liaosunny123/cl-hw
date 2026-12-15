@@ -1,0 +1,32 @@
+{
+  "baseline": {
+    "steps": 76294,
+    "tokens": 5000000000,
+    "gpu_hours": 5.360561838745036,
+    "median_tok_per_s": 261380.20497883938,
+    "peak_mem_gb": 16.813627904,
+    "final_train_loss_mean_last50": 3.3409641064972173,
+    "dev_bpb/fineweb2": 1.3164494083543403,
+    "dev_bpb/wikipedia": 1.249559314096212
+  },
+  "tied": {
+    "steps": 76294,
+    "tokens": 5000000000,
+    "gpu_hours": 5.335282401961999,
+    "median_tok_per_s": 262042.74693658555,
+    "peak_mem_gb": 16.563361792,
+    "final_train_loss_mean_last50": 3.355064380208,
+    "dev_bpb/fineweb2": 1.321105724568175,
+    "dev_bpb/wikipedia": 1.2513321444943142
+  },
+  "tied-deep": {
+    "steps": 76294,
+    "tokens": 5000000000,
+    "gpu_hours": 6.4670833363156355,
+    "median_tok_per_s": 216307.77273861738,
+    "peak_mem_gb": 19.425427456,
+    "final_train_loss_mean_last50": 3.2911304481693957,
+    "dev_bpb/fineweb2": 1.3034646485907297,
+    "dev_bpb/wikipedia": 1.232460894575372
+  }
+}

@@ -1,0 +1,71 @@
+[
+  {
+    "scale": "S",
+    "untied": {
+      "params": 22126336,
+      "embedding_share": 0.5553562957735072,
+      "d_model": 256,
+      "bpb/fineweb2": 1.673073146582104,
+      "bpb/wikipedia": 1.5409892119216344,
+      "zhoblimp": 0.8026271186440678
+    },
+    "tied": {
+      "params": 15982336,
+      "embedding_share": 0.38442440454261506,
+      "d_model": 256,
+      "bpb/fineweb2": 1.6766113100166147,
+      "bpb/wikipedia": 1.546062884439414,
+      "zhoblimp": 0.8080508474576271
+    },
+    "param_saving": 0.2776781478867536,
+    "delta/bpb/fineweb2": 0.0035381634345106328,
+    "delta/bpb/wikipedia": 0.0050736725177795705,
+    "delta/zhoblimp": 0.0054237288135593476
+  },
+  {
+    "scale": "M",
+    "untied": {
+      "params": 40266624,
+      "embedding_share": 0.45774882940273315,
+      "d_model": 384,
+      "bpb/fineweb2": 1.5641314600593448,
+      "bpb/wikipedia": 1.419895367554346,
+      "zhoblimp": 0.8245480225988701
+    },
+    "tied": {
+      "params": 31050624,
+      "embedding_share": 0.29680562941343785,
+      "d_model": 384,
+      "bpb/fineweb2": 1.566300226574741,
+      "bpb/wikipedia": 1.4227907092763556,
+      "zhoblimp": 0.8148022598870056
+    },
+    "param_saving": 0.2288744147013666,
+    "delta/bpb/fineweb2": 0.0021687665153962143,
+    "delta/bpb/wikipedia": 0.00289534172200967,
+    "delta/zhoblimp": -0.009745762711864447
+  },
+  {
+    "scale": "92M",
+    "untied": {
+      "params": 91686016,
+      "embedding_share": 0.3350565477727814,
+      "d_model": 640,
+      "bpb/fineweb2": 1.4505690152173396,
+      "bpb/wikipedia": 1.3016139834150613,
+      "zhoblimp": 0.8447175141242937
+    },
+    "tied": {
+      "params": 76326016,
+      "embedding_share": 0.20124199853428745,
+      "d_model": 640,
+      "bpb/fineweb2": 1.4552161354787756,
+      "bpb/wikipedia": 1.304837410989593,
+      "zhoblimp": 0.8438418079096045
+    },
+    "param_saving": 0.1675282738863907,
+    "delta/bpb/fineweb2": 0.0046471202614359886,
+    "delta/bpb/wikipedia": 0.0032234275745317564,
+    "delta/zhoblimp": -0.0008757062146892425
+  }
+]

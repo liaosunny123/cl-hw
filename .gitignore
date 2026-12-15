@@ -1,13 +1,16 @@
 # 数据集（约 10 GB，从清华云盘获取，不入库）
 datasets
 
-# 模型 checkpoint / 权重
+# 模型 checkpoint / 权重（放在 repo 目录内便于本地分析，但不入库）
 checkpoints/
 *.pt
 *.pth
 *.safetensors
 *.bin
 *.npy
+
+# 逐题预测，约 128 MB；可由 checkpoint 重新生成，不入库
+results/*/predictions/
 
 # Python
 __pycache__/

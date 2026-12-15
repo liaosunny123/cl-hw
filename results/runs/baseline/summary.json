@@ -1,0 +1,23 @@
+{
+  "num_params": 91686016,
+  "steps": 76294,
+  "tokens_seen": 5000000000,
+  "wall_hours": 5.361049591944449,
+  "gpu_hours": 5.361049592354232,
+  "train_tok_per_s": 260519.7442449467,
+  "peak_mem_gb": 16.813627904,
+  "dev_bpb/fineweb2": 1.3164494083543403,
+  "dev_bpb/wikipedia": 1.249559314096212,
+  "env": {
+    "torch": "2.8.0+cu128",
+    "python": "3.12.3",
+    "host": "autodl-container-fd9942a535-22480fc2",
+    "device": "cuda",
+    "world_size": 1,
+    "dtype": "bf16",
+    "git_commit": "77ef76e63ea4c416098447e322cbb2480420337d",
+    "command": "src/train.py --model-config configs/baseline.json --data-dir datasets/zh-baseline-5b-data/pretrain --bpb-dir datasets/zh-baseline-5b-data/eval/bpb --tokenizer datasets/zh-baseline-5b-data/tokenizer/tokenizer.model --out-dir /root/autodl-tmp/runs/baseline --seed 42 --micro-batch 32",
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "cuda": "12.8"
+  }
+}

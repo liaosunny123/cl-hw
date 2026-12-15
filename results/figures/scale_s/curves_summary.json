@@ -1,0 +1,22 @@
+{
+  "untied": {
+    "steps": 18311,
+    "tokens": 1200029696,
+    "gpu_hours": 0.6853457346382654,
+    "median_tok_per_s": 493574.16674765624,
+    "peak_mem_gb": 9.326264832,
+    "final_train_loss_mean_last50": 4.065362162590027,
+    "dev_bpb/fineweb2": 1.5262111042402169,
+    "dev_bpb/wikipedia": 1.4801471706384972
+  },
+  "tied": {
+    "steps": 18311,
+    "tokens": 1200029696,
+    "gpu_hours": 0.6420509568022357,
+    "median_tok_per_s": 576216.624856116,
+    "peak_mem_gb": 9.225601024,
+    "final_train_loss_mean_last50": 4.078854918479919,
+    "dev_bpb/fineweb2": 1.5301019122602002,
+    "dev_bpb/wikipedia": 1.4823601474072352
+  }
+}
